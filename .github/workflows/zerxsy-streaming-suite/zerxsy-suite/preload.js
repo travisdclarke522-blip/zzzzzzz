@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('suite',{state:()=>ipcRenderer.invoke('state'),settings:s=>ipcRenderer.invoke('settings',s),levels:v=>ipcRenderer.send('levels',v),alert:m=>ipcRenderer.invoke('alert',m),chat:m=>ipcRenderer.invoke('chat',m),connect:(p,c)=>ipcRenderer.invoke('connect',p,c)});
